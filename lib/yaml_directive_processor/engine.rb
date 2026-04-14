@@ -1,5 +1,9 @@
 module YamlDirectiveProcessor
   class Engine
+    def initialize
+      @directive_handler = DirectiveHandler.new
+    end
+
     def process_from_filepath(yaml_filepath)
       raise "Unexisting file #{yaml_filepath}" if !File.exist? yaml_filepath
 
@@ -10,8 +14,51 @@ module YamlDirectiveProcessor
 
     def process(yaml_content)
       # TODO : do processing
-      puts "Hello World"
-      yaml_content
+      puts "Start processing directives"
+      process_directives(yaml_content).to_yaml
+    end
+
+    private
+
+    def process_directives(yaml_content)
+      case yaml_content
+      when Hash
+        process_hash(yaml_content)
+      when Array
+        process_array(yaml_content)
+      else
+        yaml_content
+      end
+    end
+
+    def process_hash(element)
+      expressions = element.keys.select { |k| @directive_handler.directive? k }
+
+      if expressions.empty?
+        element.map { |k, v|
+          [k, process_directives(v)]
+        }.to_h
+      elsif expressions.one?
+        process_directive(element, expressions.first)
+      else
+        raise "Several directives for same hash isn't allowed"
+      end
+    end
+
+    def process_array(elements)
+      elements.map { |element|
+        process_directives(element)
+      }
+    end
+
+    def process_directive(element, expression)
+      directive = @directive_handler.directive_instance(expression)
+
+      # Process the directive (but process content first if directive is defined to be deep processed)
+      content_directive = element[expression]
+      processed_directive_content = process_directives(content_directive) if directive.deep_first?
+
+      directive.process(processed_directive_content)
     end
   end
 end

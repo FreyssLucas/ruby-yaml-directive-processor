@@ -1,0 +1,8 @@
+test_nominal:
+  $add:
+    - 1
+    - 3
+test_negative_number:
+  $add:
+    - -1
+    - -3

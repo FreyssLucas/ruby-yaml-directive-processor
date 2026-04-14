@@ -1,0 +1,6 @@
+test_imbricated:
+  $sub:
+    - 1
+    - $sub:
+        - 22
+        - 201
