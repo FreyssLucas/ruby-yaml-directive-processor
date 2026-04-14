@@ -2,7 +2,7 @@ require "yaml"
 
 require_relative "yaml_directive_processor/directive"
 
-Dir.glob(File.join(__dir__, "yaml_directive_processor", "directives", "*.rb")).sort.each { |file| require_relative(file) }
+Dir.glob(File.join(__dir__, "yaml_directive_processor", "directives", "**", "*.rb")).sort.each { |file| require_relative(file) }
 
 require_relative "yaml_directive_processor/directive_handler"
 require_relative "yaml_directive_processor/engine"
