@@ -1,4 +1,5 @@
 require "yaml"
+require "pathname"
 
 require_relative "yaml_directive_processor/directive"
 

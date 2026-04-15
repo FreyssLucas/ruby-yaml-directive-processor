@@ -1,7 +1,11 @@
 module YamlDirectiveProcessor
   class Directive
-    def initialize
+    def initialize(engine)
+      raise "Directive must be attached to an engine" unless engine.is_a? YamlDirectiveProcessor::Engine
+      @engine = engine
     end
+
+    attr_reader :engine
 
     def expression; raise "To be inherited"; end
 

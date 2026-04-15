@@ -17,7 +17,7 @@ module Test
         engine = ::YamlDirectiveProcessor::Engine.new()
 
         # Act & Assert
-        assert_equal "".to_yaml, engine.process("")
+        assert_equal "", engine.process("")
       end
     end
   end

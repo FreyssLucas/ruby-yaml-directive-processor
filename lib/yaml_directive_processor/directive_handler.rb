@@ -1,10 +1,12 @@
 module YamlDirectiveProcessor
   class DirectiveHandler
-    def initialize
-      @directive_instances = directives_classes.map { |directive_cl| directive_cl.new }.sort_by(&:expression)
+    def initialize(engine)
+      raise "Directive handler must be attached to an engine" unless engine.is_a? YamlDirectiveProcessor::Engine
+      @engine = engine
+      @directive_instances = directives_classes.map { |directive_cl| directive_cl.new(@engine) }.sort_by(&:expression)
     end
 
-    attr_reader :directive_instances
+    attr_reader :directive_instances, :engine
 
     def directives_classes
       ObjectSpace.each_object(Class).select { |subclass|

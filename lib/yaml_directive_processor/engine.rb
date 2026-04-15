@@ -1,21 +1,25 @@
 module YamlDirectiveProcessor
   class Engine
     def initialize
-      @directive_handler = DirectiveHandler.new
+      @directive_handler = DirectiveHandler.new(self)
+      @current_yaml_filepath = nil
+      @current_yaml_folder_path = nil
     end
+
+    attr_reader :current_yaml_filepath, :current_yaml_folder_path
 
     def process_from_filepath(yaml_filepath)
       raise "Unexisting file #{yaml_filepath}" if !File.exist? yaml_filepath
-
+      @current_yaml_filepath = yaml_filepath
+      @current_yaml_folder_path = Pathname.new(@current_yaml_filepath).dirname
       file_content = File.open(yaml_filepath)
 
-      process(YAML.load(file_content))
+      process(YAML.load(file_content)).to_yaml
     end
 
     def process(yaml_content)
-      # TODO : do processing
       puts "Start processing directives"
-      process_directives(yaml_content).to_yaml
+      process_directives(yaml_content)
     end
 
     private
@@ -56,9 +60,9 @@ module YamlDirectiveProcessor
 
       # Process the directive (but process content first if directive is defined to be deep processed)
       content_directive = element[expression]
-      processed_directive_content = process_directives(content_directive) if directive.deep_first?
+      content_directive = process_directives(content_directive) if directive.deep_first?
 
-      directive.process(processed_directive_content)
+      directive.process(content_directive)
     end
   end
 end

@@ -1,0 +1,4 @@
+test_imbricated:
+  $include: ../../add/src/nominal.yaml
+test_imbricated_of_others_include:
+  $include: nominal.yaml

@@ -10,4 +10,4 @@ TODIO
 
 ## How to test it ?
 
-Until future 'rock' integration, I can just launch ruby -r minitest/autorun test/test_integration.rb
+Until future 'rock' integration, I can just launch ruby -r minitest/autorun test/test_all.rb
