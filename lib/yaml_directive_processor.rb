@@ -19,6 +19,6 @@ module YamlDirectiveProcessor
   # Apply directives to the yaml content given in param
   # @param yaml_content : the yaml content on which we want to process directives
   def self.load(yaml_content)
-    YamlDirectiveProcessor::Engine.new.process(yaml_filepath)
+    YamlDirectiveProcessor::Engine.new.process(yaml_content)
   end
 end

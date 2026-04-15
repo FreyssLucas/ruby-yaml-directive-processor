@@ -1,0 +1,1 @@
+Extension of that files .yml in order to not been automatically grabbed by testing glob

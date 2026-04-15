@@ -1,8 +1,7 @@
 module YamlDirectiveProcessor
   class DirectiveHandler
-    def initialize(engine)
-      raise "Directive handler must be attached to an engine" unless engine.is_a? YamlDirectiveProcessor::Engine
-      @engine = engine
+    def initialize(engine = nil)
+      @engine = engine || Engine.new(self)
       @directive_instances = directives_classes.map { |directive_cl| directive_cl.new(@engine) }.sort_by(&:expression)
     end
 

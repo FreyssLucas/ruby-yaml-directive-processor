@@ -3,7 +3,7 @@ module Test
     class YamlDirectiveProcessor < Minitest::Test
       def test_process_from_filepath_no_yaml_file_must_raise
         # Arrange
-        engine = ::YamlDirectiveProcessor::Engine.new()
+        engine = ::YamlDirectiveProcessor::Engine.new
 
         # Act & Assert
         error = assert_raises(StandardError, "This should have raised due to bad parameter") {
