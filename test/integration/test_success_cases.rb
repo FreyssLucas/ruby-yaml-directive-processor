@@ -1,13 +1,15 @@
 module Test
   module Integration
     class SuccessCases < Minitest::Test
-      def test_process_from_success_folder_must_be_ok
-        # Arrange
-        engine = ::YamlDirectiveProcessor::Engine.new()
-        Dir.glob(File.join(__dir__, "success", "*", "src", "*.yaml")).sort.each { |complete_file_path|
-          directive_name = complete_file_path.split("/")[-3]
-          case_name = complete_file_path.split("/")[-1].delete_suffix(".yaml")
+
+      # Create a test function for each yaml file into success folder
+      Dir.glob(File.join(__dir__, "success", "*", "src", "*.yaml")).sort.each { |complete_file_path|
+        directive_name = complete_file_path.split("/")[-3]
+        case_name = complete_file_path.split("/")[-1].delete_suffix(".yaml")
+
+        define_method("test_process_directive_#{directive_name}_for_#{case_name}_case_must_be_ok") do
           puts "Start integration-success test case '#{case_name}' for '#{directive_name}' directive"
+          engine = ::YamlDirectiveProcessor::Engine.new()
 
           # Act
           result = engine.process_from_filepath(complete_file_path)
@@ -15,8 +17,8 @@ module Test
           # Assert
           assert_equal expected_result_content(directive_name, case_name), result
           puts "End integration-success test case '#{case_name}' for '#{directive_name}' directive"
-        }
-      end
+        end
+      }
 
       private
 
