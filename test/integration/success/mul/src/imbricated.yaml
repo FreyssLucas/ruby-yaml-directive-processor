@@ -1,0 +1,7 @@
+test_imbricated:
+  $mul:
+    - -2
+    - 3
+    - $mul:
+        - -2
+        - 7

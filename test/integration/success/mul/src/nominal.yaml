@@ -1,0 +1,8 @@
+test_nominal:
+  $mul:
+    - 2
+    - 3
+test_negative_number:
+  $mul:
+    - 2
+    - -3
