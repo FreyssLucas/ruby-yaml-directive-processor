@@ -1,0 +1,8 @@
+test_less_than:
+  $lt:
+    - 1
+    - 2
+test_greater_than:
+  $lt:
+    - 2
+    - 1

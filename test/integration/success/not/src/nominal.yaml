@@ -1,0 +1,4 @@
+test_not_true:
+  $not: true
+test_not_false:
+  $not: false

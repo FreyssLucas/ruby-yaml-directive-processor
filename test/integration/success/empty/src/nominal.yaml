@@ -1,0 +1,16 @@
+test_empty_string:
+  $empty: ""
+test_non_empty_string:
+  $empty: abc
+test_empty_array:
+  $empty: []
+test_non_empty_array:
+  $empty:
+    - 1
+test_empty_hash:
+  $empty: {}
+test_non_empty_hash:
+  $empty:
+    a: 1
+test_nil:
+  $empty: null

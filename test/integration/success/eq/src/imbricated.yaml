@@ -1,0 +1,6 @@
+test_imbricated:
+  $eq:
+    - $add:
+        - 1
+        - 2
+    - 3

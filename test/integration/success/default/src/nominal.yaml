@@ -1,0 +1,12 @@
+test_value_present:
+  $default:
+    - kept
+    - fallback
+test_value_nil:
+  $default:
+    - null
+    - fallback
+test_value_false:
+  $default:
+    - false
+    - fallback

@@ -1,0 +1,8 @@
+test_all_true:
+  $and:
+    - true
+    - true
+test_one_false:
+  $and:
+    - true
+    - false

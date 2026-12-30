@@ -1,0 +1,23 @@
+test_imbricated:
+  $if:
+    condition:
+      $eq:
+        - 1
+        - 1
+    then:
+      $concat:
+        - then
+        - " branch"
+    else:
+      $include: missing_file.yaml
+test_imbricated_false:
+  $if:
+    condition:
+      $eq:
+        - 1
+        - 2
+    then:
+      $div:
+        - 1
+        - 0
+    else: else branch

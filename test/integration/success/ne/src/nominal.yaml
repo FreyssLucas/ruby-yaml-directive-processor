@@ -1,0 +1,8 @@
+test_different_numbers:
+  $ne:
+    - 1
+    - 2
+test_equal_numbers:
+  $ne:
+    - 1
+    - 1

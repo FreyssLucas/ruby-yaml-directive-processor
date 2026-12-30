@@ -1,0 +1,14 @@
+test_condition_true:
+  $if:
+    condition: true
+    then: then branch
+    else: else branch
+test_condition_false:
+  $if:
+    condition: false
+    then: then branch
+    else: else branch
+test_condition_false_without_else:
+  $if:
+    condition: false
+    then: then branch

@@ -1,0 +1,12 @@
+test_equal_numbers:
+  $eq:
+    - 1
+    - 1
+test_different_numbers:
+  $eq:
+    - 1
+    - 2
+test_equal_strings:
+  $eq:
+    - abc
+    - abc

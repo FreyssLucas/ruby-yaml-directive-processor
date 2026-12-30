@@ -1,0 +1,6 @@
+test_assert_passes:
+  $assert:
+    - $eq:
+        - 1
+        - 1
+    - numbers must be equal

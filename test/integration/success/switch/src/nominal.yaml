@@ -1,0 +1,19 @@
+test_matching_case:
+  $switch:
+    value: 3
+    cases:
+      3: three
+      4: four
+    default: other
+test_default_case:
+  $switch:
+    value: 5
+    cases:
+      3: three
+      4: four
+    default: other
+test_no_match_no_default:
+  $switch:
+    value: 5
+    cases:
+      3: three

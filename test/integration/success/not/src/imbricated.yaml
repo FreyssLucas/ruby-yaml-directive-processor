@@ -1,0 +1,5 @@
+test_imbricated:
+  $not:
+    $eq:
+      - 1
+      - 2

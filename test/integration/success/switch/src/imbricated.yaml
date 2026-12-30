@@ -1,0 +1,16 @@
+test_imbricated:
+  $switch:
+    value:
+      $add:
+        - 1
+        - 2
+    cases:
+      3:
+        $concat:
+          - th
+          - ree
+      4:
+        $div:
+          - 1
+          - 0
+    default: other

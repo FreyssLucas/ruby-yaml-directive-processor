@@ -1,0 +1,3 @@
+test_equal_numbers: true
+test_different_numbers: false
+test_equal_strings: true

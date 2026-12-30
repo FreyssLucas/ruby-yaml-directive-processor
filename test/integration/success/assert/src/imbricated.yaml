@@ -1,0 +1,7 @@
+test_imbricated:
+  $assert:
+    - $lt:
+        - $add:
+            - 1
+            - 1
+        - 3

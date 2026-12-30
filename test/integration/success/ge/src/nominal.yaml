@@ -1,0 +1,8 @@
+test_greater_or_equal:
+  $ge:
+    - 1
+    - 1
+test_less_than:
+  $ge:
+    - 1
+    - 2

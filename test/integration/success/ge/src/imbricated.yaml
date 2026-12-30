@@ -1,0 +1,6 @@
+test_imbricated:
+  $ge:
+    - $sub:
+        - 5
+        - 1
+    - 4

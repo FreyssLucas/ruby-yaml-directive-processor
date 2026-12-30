@@ -1,0 +1,10 @@
+test_fallback_not_processed:
+  $default:
+    - kept
+    - $include: missing_file.yaml
+test_fallback_processed:
+  $default:
+    - null
+    - $concat:
+        - fall
+        - back

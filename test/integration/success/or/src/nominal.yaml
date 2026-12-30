@@ -1,0 +1,8 @@
+test_one_true:
+  $or:
+    - false
+    - true
+test_all_false:
+  $or:
+    - false
+    - false

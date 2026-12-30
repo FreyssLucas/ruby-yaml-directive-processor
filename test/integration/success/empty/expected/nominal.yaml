@@ -1,0 +1,7 @@
+test_empty_string: true
+test_non_empty_string: false
+test_empty_array: true
+test_non_empty_array: false
+test_empty_hash: true
+test_non_empty_hash: false
+test_nil: true
