@@ -6,7 +6,12 @@ Aim of that repository is to design a tool allowing to apply directives onto YAM
 
 ## How to use it ?
 
-TODO
+    bin/yaml_directive_processor <source.yaml> [destination.yaml]
+
+Read the source YAML file, apply all the directives it contains, and write the
+result to the destination filepath — or to the standard output when no
+destination is given. Exits with a non-zero status and an error message on
+stderr when the source file does not exist or a directive fails.
 
 ## How to test it ?
 

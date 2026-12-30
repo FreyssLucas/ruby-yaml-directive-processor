@@ -1,0 +1,28 @@
+#!/usr/bin/env ruby
+
+require_relative "../lib/yaml_directive_processor"
+
+def usage
+  "Usage: #{File.basename($PROGRAM_NAME)} <source.yaml> [destination.yaml]"
+end
+
+if ARGV.empty? || ARGV.size > 2
+  warn usage
+  exit 1
+end
+
+source_filepath = ARGV[0]
+destination_filepath = ARGV[1]
+
+begin
+  result = YamlDirectiveProcessor::Engine.new.process_from_filepath(source_filepath)
+
+  if destination_filepath
+    File.write(destination_filepath, result)
+  else
+    puts result
+  end
+rescue StandardError => e
+  warn "Error: #{e.message}"
+  exit 1
+end
