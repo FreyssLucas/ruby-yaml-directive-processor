@@ -1,0 +1,10 @@
+test_nominal:
+  $min:
+    - 5
+    - 3
+    - 8
+test_negative:
+  $min:
+    - -1
+    - -5
+    - 0

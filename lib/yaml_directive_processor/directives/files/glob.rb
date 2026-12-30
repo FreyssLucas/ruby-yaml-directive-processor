@@ -1,0 +1,17 @@
+module YamlDirectiveProcessor
+  module Directives
+    class Glob < Directive
+      include FilePathHelper
+
+      def expression; "$glob"; end
+
+      def process(element)
+        raise "Given element for #{expression} directive must be a string" unless element.is_a? String
+
+        Dir.glob(resolve_path(element)).map { |path|
+          Pathname.new(path).relative_path_from(engine.current_yaml_folder_path).to_s
+        }
+      end
+    end
+  end
+end

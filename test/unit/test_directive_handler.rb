@@ -9,7 +9,7 @@ module Test
         instances = handler.directive_instances
 
         # Assert
-        assert_equal 3, instances.length
+        assert_equal 14, instances.length
         instances.map { |instance|
           assert instance.class.ancestors.map(&:name).include? "YamlDirectiveProcessor::Directive"
         }

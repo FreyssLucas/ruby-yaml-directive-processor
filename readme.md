@@ -6,7 +6,7 @@ Aim of that repository is to design a tool allowing to apply directives onto YAM
 
 ## How to use it ?
 
-TODIO
+TODO
 
 ## How to test it ?
 

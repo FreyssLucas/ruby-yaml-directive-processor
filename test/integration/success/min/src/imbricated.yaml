@@ -1,0 +1,7 @@
+test_imbricated:
+  $min:
+    - 5
+    - $add:
+        - 1
+        - 2
+    - 10

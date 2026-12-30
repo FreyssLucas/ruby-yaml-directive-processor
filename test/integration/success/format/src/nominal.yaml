@@ -1,0 +1,9 @@
+test_nominal:
+  $format:
+    - "%s-%d"
+    - test
+    - 3
+test_float:
+  $format:
+    - "%06.2f"
+    - 3.14159

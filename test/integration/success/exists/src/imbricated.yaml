@@ -1,0 +1,5 @@
+test_imbricated:
+  $exists:
+    $concat:
+      - nom
+      - inal.yaml

@@ -1,0 +1,4 @@
+test_nominal:
+  - sub/a.yaml
+  - sub/b.yaml
+test_no_match: []

@@ -1,0 +1,7 @@
+test_imbricated:
+  $replace:
+    - hello world
+    - world
+    - $concat:
+        - ya
+        - ml

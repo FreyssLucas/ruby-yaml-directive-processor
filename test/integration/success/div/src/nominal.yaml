@@ -1,0 +1,12 @@
+test_nominal:
+  $div:
+    - 6
+    - 3
+test_integer_division:
+  $div:
+    - 7
+    - 2
+test_float:
+  $div:
+    - 7.0
+    - 2

@@ -1,0 +1,6 @@
+test_imbricated:
+  $div:
+    - 100
+    - $add:
+        - 2
+        - 3

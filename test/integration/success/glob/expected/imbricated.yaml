@@ -1,0 +1,3 @@
+test_imbricated:
+  - sub/a.yaml
+  - sub/b.yaml

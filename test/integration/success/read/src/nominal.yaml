@@ -1,0 +1,2 @@
+test_nominal:
+  $read: fixture.txt

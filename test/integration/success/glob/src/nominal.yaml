@@ -1,0 +1,4 @@
+test_nominal:
+  $glob: sub/*.yaml
+test_no_match:
+  $glob: "*.txt"

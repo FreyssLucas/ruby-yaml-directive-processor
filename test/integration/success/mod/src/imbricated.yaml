@@ -1,0 +1,6 @@
+test_imbricated:
+  $mod:
+    - 10
+    - $add:
+        - 1
+        - 2

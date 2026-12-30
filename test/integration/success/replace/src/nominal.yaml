@@ -1,0 +1,10 @@
+test_nominal:
+  $replace:
+    - hello world
+    - world
+    - yaml
+test_replace_all:
+  $replace:
+    - aaa
+    - a
+    - b

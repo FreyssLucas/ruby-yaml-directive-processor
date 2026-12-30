@@ -1,0 +1,7 @@
+test_imbricated:
+  $format:
+    - "%s=%d"
+    - sum
+    - $add:
+        - 1
+        - 2

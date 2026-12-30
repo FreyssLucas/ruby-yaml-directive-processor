@@ -1,0 +1,7 @@
+test_nominal:
+  $concat:
+    - hello
+    - " "
+    - world
+test_empty:
+  $concat: []

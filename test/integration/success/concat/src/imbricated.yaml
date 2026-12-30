@@ -1,0 +1,6 @@
+test_imbricated:
+  $concat:
+    - "n="
+    - $add:
+        - 1
+        - 2

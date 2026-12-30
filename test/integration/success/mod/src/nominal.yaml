@@ -1,0 +1,8 @@
+test_nominal:
+  $mod:
+    - 7
+    - 3
+test_multiple:
+  $mod:
+    - 6
+    - 3

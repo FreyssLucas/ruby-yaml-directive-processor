@@ -1,0 +1,4 @@
+test_existing_file:
+  $exists: nominal.yaml
+test_missing_file:
+  $exists: missing.yaml
