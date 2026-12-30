@@ -3,6 +3,10 @@ module YamlDirectiveProcessor
     class If < Directive
       def expression; "$if"; end
 
+      def description; "Return the processed 'then' branch when the processed 'condition' is truthy, otherwise the processed 'else' branch when present. Only the taken branch is processed."; end
+
+      def example; { "result" => { "$if" => { "condition" => { "$eq" => [1, 1] }, "then" => "yes", "else" => "no" } } }; end
+
       # Only the taken branch is processed
       def deep_first?; false; end
 

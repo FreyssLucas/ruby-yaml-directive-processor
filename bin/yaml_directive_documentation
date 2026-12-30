@@ -1,0 +1,87 @@
+#!/usr/bin/env ruby
+
+require "fileutils"
+
+require_relative "../lib/yaml_directive_processor"
+
+DEFAULT_DESTINATION = "doc/directives.adoc"
+
+def usage
+  "Usage: #{File.basename($PROGRAM_NAME)} [destination.adoc]"
+end
+
+def help
+  <<~HELP
+    #{usage}
+
+    Generate an AsciiDoc document documenting all directives (name, description,
+    example and result for each), from the directives themselves.
+
+    Arguments:
+      destination.adoc  File to write the document to (optional, default:
+                        #{DEFAULT_DESTINATION}, '-' for standard output)
+
+    Options:
+      -h, --help        Print this help and exit
+  HELP
+end
+
+def yaml_block(data)
+  data.to_yaml.sub(/^---\n/, "").chomp.gsub(/^(\s*)"(\$[a-z]+)":/, '\1\2:')
+end
+
+if ARGV.include?("-h") || ARGV.include?("--help")
+  puts help
+  exit 0
+end
+
+if ARGV.size > 1
+  warn usage
+  exit 1
+end
+
+begin
+  destination = ARGV[0] || DEFAULT_DESTINATION
+
+  directives = YamlDirectiveProcessor::DirectiveHandler.new.directive_instances
+
+  lines = [
+    "= YAML Directive Processor",
+    ":toc:",
+    "",
+    "Documentation of all available directives, generated from the directives themselves.",
+    ""
+  ]
+
+  directives.each do |directive|
+    lines << "== #{directive.expression}"
+    lines << ""
+    lines << directive.description
+    lines << ""
+    lines << ".Example"
+    lines << "[source,yaml]"
+    lines << "----"
+    lines << yaml_block(directive.example)
+    lines << "----"
+    lines << ""
+    lines << ".Result"
+    lines << "[source,yaml]"
+    lines << "----"
+    lines << yaml_block(directive.result)
+    lines << "----"
+    lines << ""
+  end
+
+  document = lines.join("\n")
+
+  if destination == "-"
+    puts document
+  else
+    FileUtils.mkdir_p(File.dirname(destination))
+    File.write(destination, document)
+    puts "Documentation written to #{destination}"
+  end
+rescue StandardError => e
+  warn "Error: #{e.message}"
+  exit 1
+end

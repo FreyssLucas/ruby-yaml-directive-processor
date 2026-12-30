@@ -3,6 +3,10 @@ module YamlDirectiveProcessor
     class Switch < Directive
       def expression; "$switch"; end
 
+      def description; "Return the processed case matching the processed 'value', or the processed 'default' when no case matches. Only the matching case is processed."; end
+
+      def example; { "result" => { "$switch" => { "value" => 3, "cases" => { 3 => "three", 4 => "four" }, "default" => "other" } } }; end
+
       # Only the matching case (or the default) is processed
       def deep_first?; false; end
 

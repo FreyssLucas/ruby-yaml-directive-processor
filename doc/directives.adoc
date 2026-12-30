@@ -1,0 +1,564 @@
+= YAML Directive Processor
+:toc:
+
+Documentation of all available directives, generated from the directives themselves.
+
+== $add
+
+Return the sum of all elements of the given array.
+
+.Example
+[source,yaml]
+----
+result:
+  $add:
+  - 1
+  - 3
+  - 5
+----
+
+.Result
+[source,yaml]
+----
+result: 9
+----
+
+== $and
+
+Return true when all elements of the given array are truthy, false otherwise.
+
+.Example
+[source,yaml]
+----
+result:
+  $and:
+  - true
+  - "$eq":
+    - 1
+    - 1
+----
+
+.Result
+[source,yaml]
+----
+result: true
+----
+
+== $assert
+
+Return true when the first element is truthy, otherwise raise an error with the given message. Only 1 or 2 elements are accepted.
+
+.Example
+[source,yaml]
+----
+result:
+  $assert:
+  - "$eq":
+    - 1
+    - 1
+  - numbers must be equal
+----
+
+.Result
+[source,yaml]
+----
+result: true
+----
+
+== $concat
+
+Return the concatenation of all elements of the given array. Non-string elements are converted to strings.
+
+.Example
+[source,yaml]
+----
+result:
+  $concat:
+  - hello
+  - " "
+  - world
+----
+
+.Result
+[source,yaml]
+----
+result: hello world
+----
+
+== $default
+
+Return the processed first element when it is truthy, otherwise the processed second element. The second element is processed only when the first one is nil or false.
+
+.Example
+[source,yaml]
+----
+result:
+  $default:
+  -
+  - fallback
+----
+
+.Result
+[source,yaml]
+----
+result: fallback
+----
+
+== $div
+
+Return the division of the first element by the second one. Only 2 elements are accepted and the second one must not be zero.
+
+.Example
+[source,yaml]
+----
+result:
+  $div:
+  - 6
+  - 3
+----
+
+.Result
+[source,yaml]
+----
+result: 2
+----
+
+== $empty
+
+Return true when the given string, array or hash is empty, or when the given element is nil.
+
+.Example
+[source,yaml]
+----
+result:
+  $empty: []
+----
+
+.Result
+[source,yaml]
+----
+result: true
+----
+
+== $eq
+
+Return true when the two given elements are equal, false otherwise. Only 2 elements are accepted.
+
+.Example
+[source,yaml]
+----
+result:
+  $eq:
+  - 1
+  - 1
+----
+
+.Result
+[source,yaml]
+----
+result: true
+----
+
+== $exists
+
+Return true when a file exists at the given path, relative to the current file.
+
+.Example
+[source,yaml]
+----
+result:
+  $exists: file.yaml
+----
+
+.Result
+[source,yaml]
+----
+result: true
+----
+
+== $format
+
+Return the first element used as a sprintf format string, applied to the remaining elements as arguments.
+
+.Example
+[source,yaml]
+----
+result:
+  $format:
+  - "%s-%d"
+  - test
+  - 3
+----
+
+.Result
+[source,yaml]
+----
+result: test-3
+----
+
+== $ge
+
+Return true when the first element is greater than or equal to the second one. Only 2 elements are accepted.
+
+.Example
+[source,yaml]
+----
+result:
+  $ge:
+  - 1
+  - 1
+----
+
+.Result
+[source,yaml]
+----
+result: true
+----
+
+== $glob
+
+Return the list of files matching the given pattern, relative to the current file, as paths relative to the current file.
+
+.Example
+[source,yaml]
+----
+result:
+  $glob: config/*.yaml
+----
+
+.Result
+[source,yaml]
+----
+result:
+- config/a.yaml
+- config/b.yaml
+----
+
+== $gt
+
+Return true when the first element is strictly greater than the second one. Only 2 elements are accepted.
+
+.Example
+[source,yaml]
+----
+result:
+  $gt:
+  - 2
+  - 1
+----
+
+.Result
+[source,yaml]
+----
+result: true
+----
+
+== $if
+
+Return the processed 'then' branch when the processed 'condition' is truthy, otherwise the processed 'else' branch when present. Only the taken branch is processed.
+
+.Example
+[source,yaml]
+----
+result:
+  $if:
+    condition:
+      $eq:
+      - 1
+      - 1
+    then: 'yes'
+    else: 'no'
+----
+
+.Result
+[source,yaml]
+----
+result: 'yes'
+----
+
+== $include
+
+Load the YAML file at the given path, relative to the current file, and return its processed content.
+
+.Example
+[source,yaml]
+----
+result:
+  $include: file.yaml
+----
+
+.Result
+[source,yaml]
+----
+result:
+  key: value
+----
+
+== $le
+
+Return true when the first element is less than or equal to the second one. Only 2 elements are accepted.
+
+.Example
+[source,yaml]
+----
+result:
+  $le:
+  - 1
+  - 1
+----
+
+.Result
+[source,yaml]
+----
+result: true
+----
+
+== $log
+
+Print the given element on the standard output and return it unchanged.
+
+.Example
+[source,yaml]
+----
+result:
+  $log: hello
+----
+
+.Result
+[source,yaml]
+----
+result: hello
+----
+
+== $lt
+
+Return true when the first element is strictly less than the second one. Only 2 elements are accepted.
+
+.Example
+[source,yaml]
+----
+result:
+  $lt:
+  - 1
+  - 2
+----
+
+.Result
+[source,yaml]
+----
+result: true
+----
+
+== $max
+
+Return the largest element of the given non-empty array.
+
+.Example
+[source,yaml]
+----
+result:
+  $max:
+  - 5
+  - 3
+  - 8
+----
+
+.Result
+[source,yaml]
+----
+result: 8
+----
+
+== $min
+
+Return the smallest element of the given non-empty array.
+
+.Example
+[source,yaml]
+----
+result:
+  $min:
+  - 5
+  - 3
+  - 8
+----
+
+.Result
+[source,yaml]
+----
+result: 3
+----
+
+== $mod
+
+Return the modulo of the first element by the second one. Only 2 elements are accepted and the second one must not be zero.
+
+.Example
+[source,yaml]
+----
+result:
+  $mod:
+  - 7
+  - 3
+----
+
+.Result
+[source,yaml]
+----
+result: 1
+----
+
+== $mul
+
+Return the product of all elements of the given array.
+
+.Example
+[source,yaml]
+----
+result:
+  $mul:
+  - 2
+  - 3
+  - 4
+----
+
+.Result
+[source,yaml]
+----
+result: 24
+----
+
+== $ne
+
+Return true when the two given elements are different, false otherwise. Only 2 elements are accepted.
+
+.Example
+[source,yaml]
+----
+result:
+  $ne:
+  - 1
+  - 2
+----
+
+.Result
+[source,yaml]
+----
+result: true
+----
+
+== $not
+
+Return the negation of the given boolean.
+
+.Example
+[source,yaml]
+----
+result:
+  $not: true
+----
+
+.Result
+[source,yaml]
+----
+result: false
+----
+
+== $or
+
+Return true when at least one element of the given array is truthy, false otherwise.
+
+.Example
+[source,yaml]
+----
+result:
+  $or:
+  - false
+  - true
+----
+
+.Result
+[source,yaml]
+----
+result: true
+----
+
+== $read
+
+Return the raw content of the file at the given path, relative to the current file.
+
+.Example
+[source,yaml]
+----
+result:
+  $read: file.txt
+----
+
+.Result
+[source,yaml]
+----
+result: 'some text
+
+  '
+----
+
+== $replace
+
+Return the first element with all occurrences of the second element replaced by the third one. Only 3 string elements are accepted.
+
+.Example
+[source,yaml]
+----
+result:
+  $replace:
+  - hello world
+  - world
+  - yaml
+----
+
+.Result
+[source,yaml]
+----
+result: hello yaml
+----
+
+== $sub
+
+Return the subtraction of the second element from the first one. Only 2 elements are accepted.
+
+.Example
+[source,yaml]
+----
+result:
+  $sub:
+  - 7
+  - 2
+----
+
+.Result
+[source,yaml]
+----
+result: 5
+----
+
+== $switch
+
+Return the processed case matching the processed 'value', or the processed 'default' when no case matches. Only the matching case is processed.
+
+.Example
+[source,yaml]
+----
+result:
+  $switch:
+    value: 3
+    cases:
+      3: three
+      4: four
+    default: other
+----
+
+.Result
+[source,yaml]
+----
+result: three
+----

@@ -15,5 +15,14 @@ module YamlDirectiveProcessor
 
     # By default, deep first for directives
     def deep_first?; true; end
+
+    # Document the directive purpose, payload shape and result
+    def description; raise "To be inherited"; end
+
+    # Return an example of yaml content using this directive, as a ruby data structure
+    def example; raise "To be inherited"; end
+
+    # Return the result of processing the example in a sandbox folder
+    def result; YamlDirectiveProcessor.process_example(example); end
   end
 end

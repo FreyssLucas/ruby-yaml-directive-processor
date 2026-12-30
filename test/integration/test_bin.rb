@@ -62,6 +62,18 @@ module Test
           assert_equal expected_result, File.read(destination_filepath)
         end
       end
+
+      def test_bin_with_help_options_must_print_help_and_succeed
+        # Act & Assert
+        ["--help", "-h"].each do |option|
+          out, err, status = Open3.capture3(BIN_FILEPATH, option)
+
+          assert status.success?, err
+          assert_match(/[Uu]sage/, out)
+          assert_match(/source\.yaml/, out)
+          assert_equal "", err
+        end
+      end
     end
   end
 end

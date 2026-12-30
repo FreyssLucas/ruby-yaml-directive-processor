@@ -6,6 +6,28 @@ def usage
   "Usage: #{File.basename($PROGRAM_NAME)} <source.yaml> [destination.yaml]"
 end
 
+def help
+  <<~HELP
+    #{usage}
+
+    Read the source YAML file, apply all the directives it contains, and write
+    the result to the destination filepath, or to the standard output when no
+    destination is given.
+
+    Arguments:
+      source.yaml       YAML file to process (required)
+      destination.yaml  File to write the result to (optional, default: stdout)
+
+    Options:
+      -h, --help        Print this help and exit
+  HELP
+end
+
+if ARGV.include?("-h") || ARGV.include?("--help")
+  puts help
+  exit 0
+end
+
 if ARGV.empty? || ARGV.size > 2
   warn usage
   exit 1

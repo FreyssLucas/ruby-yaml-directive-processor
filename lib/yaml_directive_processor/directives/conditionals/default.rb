@@ -3,6 +3,10 @@ module YamlDirectiveProcessor
     class Default < Directive
       def expression; "$default"; end
 
+      def description; "Return the processed first element when it is truthy, otherwise the processed second element. The second element is processed only when the first one is nil or false."; end
+
+      def example; { "result" => { "$default" => [nil, "fallback"] } }; end
+
       # The fallback is processed only when the value is nil or false
       def deep_first?; false; end
 

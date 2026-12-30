@@ -5,6 +5,10 @@ module YamlDirectiveProcessor
 
       def expression; "$include"; end
 
+      def description; "Load the YAML file at the given path, relative to the current file, and return its processed content."; end
+
+      def example; { "result" => { "$include" => "file.yaml" } }; end
+
       def process(element)
         raise "Given element for #{expression} directive must be a string" unless element.is_a? String
         current_yaml_filepath = @engine.current_yaml_filepath
