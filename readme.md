@@ -5,8 +5,8 @@ at the root.
 
 ## Rocks
 
-- [yaml_directive_processor](yaml_directive_processor/readme.md) — apply
+- [yaml_directive_processor](yaml_directive_processor/doc/yaml_directive_processor.adoc) — apply
   directives onto YAML files.
 
-Each rock has its own readme with its usage and test instructions; run the
-commands from inside the rock's folder.
+Each rock has its own documentation with its usage and test instructions; run
+the commands from inside the rock's folder.
